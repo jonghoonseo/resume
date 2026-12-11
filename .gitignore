@@ -225,3 +225,6 @@ TSWLatexianTemp*
 
 # expex forward references with \gathertags
 *-tags.tex
+
+# Local tools installed by init-repo.sh
+.tools/

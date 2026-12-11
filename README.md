@@ -4,7 +4,16 @@ This repo contains a resume and CV for Jonghoon Seo.
 
 ## Build
 
-This repository is built using bazel.
+This repository is built using bazel. Set up the build environment once with:
+
+```
+$ ./init-repo.sh            # add --no-build to skip the initial build
+```
+
+It installs the Bazel version pinned in `.bazelversion` into `.tools/` (x86_64
+build on macOS, via Rosetta on Apple Silicon, since bazel-latex only ships
+x86_64 TeX Live toolchains). Afterwards, `bazel build resume resume_kor` works
+via bazelisk (through `tools/bazel`), and the PDFs land in `bazel-bin/`.
 
 ## Release
 

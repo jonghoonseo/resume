@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Bazel/bazelisk wrapper hook: prefer the repo-pinned Bazel installed by
+# ./init-repo.sh, otherwise fall back to whatever Bazel invoked us.
+here="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ -x "$here/.tools/bazel" ]]; then
+  exec "$here/.tools/bazel" "$@"
+fi
+exec "${BAZEL_REAL:?Run ./init-repo.sh first}" "$@"
