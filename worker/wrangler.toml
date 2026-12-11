@@ -1,0 +1,35 @@
+# 이력서 챗봇 Worker. 배포: uv run pywrangler deploy (worker.yml 워크플로가 실행)
+# 시크릿(ANTHROPIC_API_KEY, TURNSTILE_SECRET)은 워크플로가 GitHub Secrets 에서 읽어 등록한다.
+name = "resume-chat"
+main = "src/entry.py"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["python_workers"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+PROFILE_URL = "https://resume.jseo.kr/data/resume_kor.json"
+ALLOWED_ORIGINS = "https://resume.jseo.kr"
+MODEL = "claude-haiku-5-5"
+# 이용자 정보·대화 보유기간(일). 사이트의 개인정보 수집 고지 문구와 같아야 한다.
+RETENTION_DAYS = "365"
+
+# 이용자 정보와 대화 기록. database_id 는 Terraform 이 만든 D1 의 ID 로 워크플로가 채운다.
+[[d1_databases]]
+binding = "DB"
+database_name = "resume-chat"
+database_id = "__D1_DATABASE_ID__"
+migrations_dir = "migrations"
+
+# IP 하나당 분당 6회 (세션 생성 + 질문)
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }
+
+# 매일 03:00 KST 보유기간이 지난 데이터 파기
+[triggers]
+crons = ["0 18 * * *"]
+
+[observability]
+enabled = true
