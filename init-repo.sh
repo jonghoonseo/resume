@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 # Set up the local build environment for this repo.
 #
-# The bazel-latex rules used here (see WORKSPACE) only ship TeX Live toolchains
-# for x86_64-darwin / x86_64-linux and need a WORKSPACE-era Bazel. So we
-# download the Bazel version pinned in .bazelversion into .tools/, using the
+# Downloads the Bazel version pinned in .bazelversion into .tools/, using the
 # x86_64 build on macOS (runs via Rosetta on Apple Silicon).
 #
-# After running this, build with either:
-#   bazel build resume resume_kor        # bazelisk picks up tools/bazel
-#   .tools/bazel build resume resume_kor
+# After running this, build the resume PDF with either:
+#   bazel build //tools/resume_web:resume_pdf        # bazelisk picks up tools/bazel
+#   .tools/bazel build //tools/resume_web:resume_pdf
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -25,7 +23,7 @@ case "$os" in
     platform="darwin-x86_64"
     if [[ "$arch" == "arm64" ]]; then
       if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
-        log "Installing Rosetta 2 (needed to run x86_64 Bazel/TeX Live)"
+        log "Installing Rosetta 2 (needed to run x86_64 Bazel)"
         softwareupdate --install-rosetta --agree-to-license
       fi
     fi
@@ -71,7 +69,7 @@ ln -sf "$(basename "$bazel_bin")" "$TOOLS_DIR/bazel"
 log "Bazel ready: $("$TOOLS_DIR/bazel" --version)"
 
 if [[ "${1:-}" != "--no-build" ]]; then
-  log "Building resume and resume_kor (first run fetches TeX Live; takes a few minutes)"
-  "$TOOLS_DIR/bazel" build resume resume_kor
-  log "Done. PDFs: bazel-bin/resume.pdf, bazel-bin/resume_kor.pdf"
+  log "Building the resume PDF (needs uv; see tools/resume_web/README.md)"
+  "$TOOLS_DIR/bazel" build //tools/resume_web:resume_pdf
+  log "Done. PDF: bazel-bin/tools/resume_web/resume_jonghoonseo_kor.pdf"
 fi
