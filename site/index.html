@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서종훈 · Jonghoon Seo — Resume</title>
+  <meta name="description" content="서종훈(Jonghoon Seo), Skelter Labs CTO 이력서">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <span class="brand">Jonghoon Seo</span>
+    <a class="btn" id="download" href="resume_jonghoonseo_kor.pdf" download>Download PDF</a>
+  </nav>
+
+  <main id="resume" class="resume" aria-live="polite">
+    <p class="loading">Loading resume…</p>
+  </main>
+
+  <button id="chat-toggle" class="chat-toggle" aria-expanded="false" aria-controls="chat">
+    Ask about Jonghoon Seo
+  </button>
+
+  <section id="chat" class="chat" hidden aria-label="Resume chatbot">
+    <header class="chat-head">
+      <strong>Ask about Jonghoon Seo</strong>
+      <button id="chat-close" class="icon" aria-label="Close">×</button>
+    </header>
+    <form id="chat-gate" class="chat-gate">
+      <p class="gate-intro">Please leave your name and email to start the chat.<br>
+        <span class="muted">챗봇 이용을 위해 이름과 이메일을 남겨 주세요.</span></p>
+      <label>Name / 이름
+        <input id="gate-name" type="text" maxlength="50" autocomplete="name" required>
+      </label>
+      <label>Email / 이메일
+        <input id="gate-email" type="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <details class="consent-detail">
+        <summary>개인정보 수집·이용 안내 (Privacy notice)</summary>
+        <ul>
+          <li>수집 항목: 이름, 이메일, 챗봇 대화 내용</li>
+          <li>이용 목적: 문의 응대 및 필요 시 연락</li>
+          <li>보유 기간: 수집일로부터 1년 후 파기</li>
+          <li>동의를 거부할 수 있으며, 거부 시 챗봇을 이용할 수 없습니다.</li>
+          <li>삭제 요청: jonghoon.seo@gmail.com</li>
+        </ul>
+        <p class="muted">We collect your name, email, and chat messages to respond to inquiries and contact you if needed. Data is deleted after one year.</p>
+      </details>
+      <label class="consent">
+        <input id="gate-consent" type="checkbox" required>
+        개인정보 수집·이용에 동의합니다. (I agree)
+      </label>
+      <button type="submit" class="btn">Start chat</button>
+    </form>
+    <div id="chat-body" class="chat-body" hidden>
+      <div id="chat-log" class="chat-log">
+        <div class="msg bot">Hi! Ask me anything about Jonghoon Seo’s career, projects, and skills. 한국어로 물어보셔도 됩니다.</div>
+      </div>
+      <div class="chat-suggest" id="chat-suggest">
+        <button type="button">What RAG experience does he have?</button>
+        <button type="button">Which projects has he led recently?</button>
+        <button type="button">What are his speech recognition skills?</button>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="1000" placeholder="Type your question" autocomplete="off" required>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </div>
+    <div id="turnstile" class="turnstile"></div>
+    <p class="chat-note">Answers are AI-generated from the resume and may be inaccurate. Conversations are saved.</p>
+  </section>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
