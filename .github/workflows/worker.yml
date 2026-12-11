@@ -1,0 +1,56 @@
+# 이력서 챗봇 Worker(worker/, Python Workers)를 Cloudflare 에 배포한다.
+# 필요한 저장소 변수·시크릿은 infra/terraform 이 만든다:
+#   vars.CLOUDFLARE_ACCOUNT_ID, vars.D1_DATABASE_ID, secrets.CLOUDFLARE_API_TOKEN, secrets.ANTHROPIC_API_KEY, secrets.TURNSTILE_SECRET
+name: worker
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Set D1 database ID
+        env:
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+        run: sed -i "s/__D1_DATABASE_ID__/${D1_DATABASE_ID}/" wrangler.toml
+
+      - name: Apply D1 migrations
+        run: uv run pywrangler d1 migrations apply resume-chat --remote
+
+      - name: Deploy
+        run: uv run pywrangler deploy
+
+      - name: Sync secrets
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+        run: |
+          jq -n --arg a "$ANTHROPIC_API_KEY" --arg t "$TURNSTILE_SECRET" \
+            '{ANTHROPIC_API_KEY: $a, TURNSTILE_SECRET: $t}' > /tmp/secrets.json
+          uv run pywrangler secret bulk /tmp/secrets.json
+          rm -f /tmp/secrets.json

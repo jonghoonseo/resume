@@ -1,0 +1,44 @@
+# 이력서 웹(site/)을 GitHub Pages 로 배포한다.
+# 챗봇 접속 정보는 Terraform 이 만든 저장소 변수(CHAT_API_URL, TURNSTILE_SITE_KEY)에서 읽는다.
+name: pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write runtime config
+        env:
+          CHAT_API_URL: ${{ vars.CHAT_API_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: |
+          jq -n --arg url "$CHAT_API_URL" --arg key "$TURNSTILE_SITE_KEY" \
+            '{chatApiUrl: $url, turnstileSiteKey: $key}' > site/config.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
