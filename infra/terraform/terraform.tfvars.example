@@ -1,0 +1,8 @@
+# 복사해서 terraform.tfvars 로 쓴다. terraform.tfvars 는 커밋하지 않는다.
+cloudflare_account_id = "<cloudflare-account-id>"
+workers_dev_subdomain = "<workers.dev 서브도메인>"
+
+# 시크릿은 파일 대신 환경변수로 넘기는 것을 권장한다.
+#   export TF_VAR_cloudflare_api_token=...
+#   export TF_VAR_anthropic_api_key=...
+#   export GITHUB_TOKEN=...   (또는 TF_VAR_github_token)

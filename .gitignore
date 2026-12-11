@@ -228,3 +228,17 @@ TSWLatexianTemp*
 
 # Local tools installed by init-repo.sh
 .tools/
+
+## Terraform (infra/terraform) — state and tfvars hold secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+## Local dev (worker/, site/) — .dev.vars holds API keys
+.dev.vars
+.wrangler/
+.venv/
+site/config.json
