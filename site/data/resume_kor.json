@@ -86,6 +86,10 @@
               "text": "AI Gateway(모델 라우팅·비용 통제·가드레일), MCP Gateway(인증·인가, 도구 단위 자격증명), LLM API egress 통제(Istio egress gateway), 입출력 가드레일, 에이전트 도구 allowlist·HITL·샌드박스, 속도 제한·이상 소비 탐지, 개인정보 보호책임자로서 개인정보 관리"
             },
             {
+              "label": "LLM 파인튜닝",
+              "text": "SFT(Full 파인튜닝, LoRA/QLoRA 등 PEFT), DPO·RLHF 선호 학습, Qwen2 기반 요약 모델 학습·서빙"
+            },
+            {
               "label": "모델 평가",
               "text": "RAG·문서 처리용 오픈소스 LLM/VLM 평가(BGE-M3, Qwen3-VL, ColPali), vLLM 서빙, AWS Bedrock 연동"
             }
@@ -171,6 +175,14 @@
               "date": "2025.05 ~ 2025.08",
               "bullets": [
                 "IT 서비스데스크 AI 상담(챗봇·IVR 연동) 구축"
+              ]
+            },
+            {
+              "title": "경찰청 수사 진술조서 요약 시스템 구축",
+              "org": "경찰청 · PL(기술 총괄)",
+              "date": "2024.07 ~ 2024.12",
+              "bullets": [
+                "Qwen2-7B 미세조정(Full·LoRA SFT)으로 수사 진술조서 요약 모델 개발, 8K 토큰 초과 조서 연속 요약, Triton 서빙"
               ]
             },
             {
