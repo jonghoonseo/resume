@@ -1,0 +1,371 @@
+{
+  "date": "2026.12",
+  "person": {
+    "name": "서종훈",
+    "name_html": "<b>서종훈</b> Jonghoon Seo",
+    "position": "CTO · Skelter Labs · 공학박사(컴퓨터과학)",
+    "contacts": [
+      "(+82) 10-8357-1688",
+      "jonghoon.seo@skelterlabs.com",
+      "github.com/jonghoonseo",
+      "linkedin.com/in/jonghoonseo"
+    ]
+  },
+  "sections": [
+    {
+      "title": "경력",
+      "type": "entries",
+      "entries": [
+        {
+          "title": "CTO (기술총괄)",
+          "org": "스켈터랩스",
+          "date": "2018.05 ~ 현재",
+          "bullets": [
+            "대화형·생성형 AI 기술 개발 총괄, 엔터프라이즈 AI 플랫폼 BELLA 설계·구축",
+            "기술·채용 의사결정, Python/인프라 개발 표준 관리, 개인정보 보호책임자(CPO) 겸임"
+          ]
+        },
+        {
+          "title": "선임연구원",
+          "org": "LG전자 전자기술원 인공지능연구소",
+          "date": "2015.02 ~ 2018.05",
+          "bullets": [
+            "컴퓨터비전 기반 운전자 상태 인식(졸음방지) 솔루션 상용화",
+            "Qt Wayland 기반 webOS TV 그래픽 컴포지터 개발·배포"
+          ]
+        },
+        {
+          "title": "연구원",
+          "org": "연세대학교",
+          "date": "2006.03 ~ 2015.02",
+          "bullets": [
+            "증강현실·손 인터페이스용 비전 기반 상호작용 알고리즘, 인터랙션 프레임워크, 차세대 UX 연구"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "학력",
+      "type": "entries",
+      "entries": [
+        {
+          "title": "공학박사",
+          "org": "연세대학교 컴퓨터과학과",
+          "date": "2008.03 ~ 2016.08"
+        },
+        {
+          "title": "공학석사",
+          "org": "연세대학교 컴퓨터과학과",
+          "date": "2006.03 ~ 2008.02"
+        },
+        {
+          "title": "공학사",
+          "org": "연세대학교 컴퓨터정보산업공학과",
+          "date": "2001.03 ~ 2006.02"
+        }
+      ]
+    },
+    {
+      "title": "보유 기술",
+      "type": "skills",
+      "skills": [
+        {
+          "category": "AX 과제 리딩",
+          "text": "금융·제조·전자 대기업 AI 전환(AX) 과제를 제안·요구사항 분석부터 설계·구축·오픈까지 리딩, 고객사 현장 상주 팀 운영과 이해관계자 협의"
+        },
+        {
+          "category": "AI 플랫폼",
+          "text": "BELLA 설계·구축 총괄: EKS·Istio 멀티테넌트, Keycloak SSO(Azure AD·Google OIDC), ext_authz·JWT 인증·인가, GitOps, Bazel 모노레포",
+          "items": [
+            {
+              "label": "멀티에이전트",
+              "text": "LangGraph 프로코드·로우코드 빌더, 에이전트 간 호출·작업 전달, MCP 도구 연동과 Skill 계층화, n8n"
+            },
+            {
+              "label": "게이트웨이·AI 보안",
+              "text": "AI Gateway(모델 라우팅·비용 통제·가드레일), MCP Gateway(도구 단위 자격증명), 에이전트 allowlist·HITL, 이상 소비 탐지"
+            },
+            {
+              "label": "모델 평가",
+              "text": "RAG·문서 처리용 오픈소스 LLM/VLM 평가(BGE-M3, Qwen3-VL, ColPali), vLLM 서빙"
+            }
+          ]
+        },
+        {
+          "category": "RAG",
+          "text": "기업 문서 기반 RAG 설계·운영",
+          "items": [
+            "문서 수집·전처리, 검색, 답변 생성, 품질 관측으로 이어지는 파이프라인 전 단계 설계",
+            "사용자 권한 기반 검색과 조직 간 문서 공유·격리, Agentic RAG 구현",
+            "HWP·스캔 문서·이미지 등 다양한 형식 처리와 개인정보 마스킹, 문서·검색 데이터 무결성과 입출력 가드레일",
+            {
+              "label": "데이터 구조화",
+              "text": "온톨로지 생성·구축, LLM Wiki"
+            }
+          ]
+        },
+        {
+          "category": "음성인식(STT)",
+          "text": "",
+          "items": [
+            "CTC·Transducer·Whisper 계열 음성인식 모델 학습과 도메인 특화 미세조정",
+            "실시간 음성을 저지연으로 인식하는 스트리밍 서빙 모델",
+            "후처리: Speech Context(도메인 키워드 인식률 향상), 단어치환(사전 기반 교정·표기 통일)",
+            "전화 상담·방송 등 환경별 음성인식 시스템 설계와 서빙"
+          ]
+        },
+        {
+          "category": "보이스봇",
+          "text": "STT·챗봇·TTS를 결합한 음성 대화 시스템, 사용자 끼어들기(Barge-in) 처리, IVR 연동"
+        },
+        {
+          "category": "인프라",
+          "text": "Kubernetes(EKS·GKE), Istio, Keycloak, ArgoCD/Kustomize, Bazel, vLLM, NAVER Cloud Platform"
+        },
+        {
+          "category": "이전 전문성",
+          "text": "컴퓨터비전·패턴인식, 딥러닝 객체 검출, 모바일/공간 증강현실, 손·제스처 인터페이스, 디바이스 프로토타이핑"
+        },
+        {
+          "category": "언어",
+          "text": "Python(주력), C/C++, Java, C#, QML, TypeScript"
+        }
+      ]
+    },
+    {
+      "title": "프로젝트",
+      "type": "groups",
+      "groups": [
+        {
+          "title": "스켈터랩스",
+          "entries": [
+            {
+              "title": "DDI AI Gateway (2차 과제)",
+              "org": "두산디지털이노베이션 · PM(개발총괄)",
+              "date": "2026.10 ~ 2027.01",
+              "bullets": [
+                "AI Gateway·MCP Gateway 기반 AI 보안·통제 고도화(RAG 무결성, 입출력 가드레일, 에이전트 도구 allowlist·HITL, 속도 제한·이상 소비 탐지)"
+              ]
+            },
+            {
+              "title": "DDI AI Platform 구축",
+              "org": "두산디지털이노베이션 · PM(개발총괄)",
+              "date": "2026.04 ~ 2026.08",
+              "bullets": [
+                "Agent OS, AI Gateway, RAG 플랫폼 구축"
+              ]
+            },
+            {
+              "title": "BELLA 엔터프라이즈 AI 플랫폼",
+              "org": "자사 제품 · 아키텍처·기술 총괄",
+              "date": "2023.03 ~ 현재",
+              "bullets": [
+                "RAG·에이전트 플랫폼, LLM/MCP 게이트웨이, OpenSearch 하이브리드 검색, Langfuse 관측"
+              ]
+            },
+            {
+              "title": "현대차증권 생성형 AI 문서 Q&A 구축",
+              "org": "현대차증권 · PL(기술 총괄)",
+              "date": "2025.09 ~ 2026.02",
+              "bullets": [
+                "BELLA 기반 온프레미스 RAG 문서 Q&A, 문서 변환(파서·VLM) 파이프라인, 개인정보 마스킹"
+              ]
+            },
+            {
+              "title": "삼성전자 IT Concierge",
+              "org": "삼성전자 · PL(기술 총괄)",
+              "date": "2025.05 ~ 2025.08",
+              "bullets": [
+                "IT 서비스데스크 AI 상담(챗봇·IVR 연동) 구축"
+              ]
+            },
+            {
+              "title": "생성형 AI 기반 서비스 구축",
+              "org": "신한투자증권 · PL(기술 총괄)",
+              "date": "2024.05 ~ 2024.11",
+              "bullets": [
+                "RAG 기반 생성형 AI 서비스"
+              ]
+            },
+            {
+              "title": "KB Pay 이벤트 Q&A 서비스",
+              "org": "KB국민카드 · PL(기술 총괄)",
+              "date": "2023.07 ~ 2024.02",
+              "bullets": [
+                "RAG 기반 대고객 이벤트 Q&A 서비스 구축 리드"
+              ]
+            },
+            {
+              "title": "위대한상상 컨택센터 음성인식 시스템 구축",
+              "org": "ECS텔레콤 · PL(기술 총괄)",
+              "date": "2022.05 ~ 2022.10",
+              "bullets": [
+                "컨택센터 STT 개발 총괄"
+              ]
+            },
+            {
+              "title": "인공지능 학습용 데이터 구축 사업",
+              "org": "한국지능정보사회진흥원 · PL(기술 총괄)",
+              "date": "2021.05 ~ 2021.12",
+              "bullets": [
+                "다국어 음성 인식 및 음성 번역 데이터셋 구축, 검증 모델 개발"
+              ]
+            },
+            {
+              "title": "GS샵 쇼호스트 음성인식 시스템 구축",
+              "org": "GS홈쇼핑 · 개발 참여",
+              "date": "2020.11 ~ 2021.05",
+              "bullets": [
+                "방송 음성인식 시스템 구축"
+              ]
+            },
+            {
+              "title": "병원예약 특화 대화형 AI 솔루션 도입",
+              "org": "나스카랩 · 개발 참여",
+              "date": "2020.09 ~ 2020.12",
+              "bullets": [
+                "자동 전화 응대를 위한 Voicebot 기술 개발"
+              ]
+            },
+            {
+              "title": "비전 기반 결함 검출 솔루션 개발",
+              "org": "SK텔레콤 · 개발 참여",
+              "date": "2018.05 ~ 2019.12",
+              "bullets": [
+                "딥러닝 결함 객체 검출 모델(TensorFlow/Keras), 결함 영상 전처리 알고리즘"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LG전자",
+          "entries": [
+            {
+              "title": "AI 기반 졸음방지(운전자 상태 인식) 솔루션",
+              "org": "다임러크라이슬러 · 기술개발",
+              "date": "2017.07 ~ 2018.05",
+              "bullets": [
+                "스티어링 휠·스포크 인식·추적 상용화, 차량 임베디드용 초경량 비전 SW 프레임워크"
+              ]
+            },
+            {
+              "title": "webOS 그래픽 파이프라인 개발",
+              "org": "LG전자 · 기술개발",
+              "date": "2015.03 ~ 2017.07",
+              "bullets": [
+                "Qt Wayland 기반 webOS TV 그래픽 컴포지터 개발·배포"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "연세대학교 연구 과제",
+          "entries": [
+            {
+              "title": "컴퓨터비전 기반 지도 인식(모바일 AR 관광 가이드)",
+              "org": "KIST · 과제책임",
+              "date": "2014.01 ~ 2015.02"
+            },
+            {
+              "title": "스마트 공간 제어용 NUI 연구",
+              "org": "한국연구재단 · 과제책임",
+              "date": "2012.05 ~ 2015.04"
+            },
+            {
+              "title": "360° 어라운드 프로젝션 인터페이스",
+              "org": "LG전자 · 연구원",
+              "date": "2013.01 ~ 2013.11"
+            },
+            {
+              "title": "컴퓨터비전 기반 동작 인식(깊이 영상 손 제스처)",
+              "org": "삼성SDS · 과제책임",
+              "date": "2011.08 ~ 2012.08"
+            },
+            {
+              "title": "CPU/GPU 병렬화 기반 비전 알고리즘 가속",
+              "org": "삼성전자 · AR 팀장",
+              "date": "2011.04 ~ 2011.11"
+            },
+            {
+              "title": "교육용 증강현실 엔진",
+              "org": "AKO엔터테인먼트 · 과제책임",
+              "date": "2009.03 ~ 2010.12"
+            },
+            {
+              "title": "AR 기반 교육용 e-Book",
+              "org": "한국과학재단 · AR 팀장",
+              "date": "2008.09 ~ 2011.08"
+            },
+            {
+              "title": "지각형 디스플레이용 Visual/IR 태그",
+              "org": "삼성종합기술원 · 연구원",
+              "date": "2008.09 ~ 2011.08"
+            },
+            {
+              "title": "차세대 PC 환경용 영상 인식·시각화",
+              "org": "한국과학재단 · 연구원",
+              "date": "2006.03 ~ 2008.12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "자격증",
+      "type": "entries",
+      "entries": [
+        {
+          "title": "NAVER Cloud Platform Certified Professional (NCP)",
+          "org": "네이버클라우드",
+          "date": "2024.03.28"
+        },
+        {
+          "title": "NAVER Cloud Platform Certified Associate (NCA)",
+          "org": "네이버클라우드",
+          "date": "2024.03.27"
+        },
+        {
+          "title": "정보처리기사",
+          "org": "한국산업인력공단",
+          "date": "2005.06.13"
+        }
+      ]
+    },
+    {
+      "title": "연구 실적",
+      "type": "bullets",
+      "items": [
+        "국제 저널 2편, 국제 학술대회 다수, 국내 저널 3편",
+        {
+          "label": "대표 논문",
+          "items": [
+            "Seo et al., \"Fast Contour-Tracing Algorithm Based on a Pixel-Following Method for Image Sensors,\" Sensors, 2016 (제1저자)",
+            "Shim et al., \"Gesture-based interactive augmented reality content authoring system using HMD,\" Virtual Reality, 2016",
+            "Kim et al., \"Realtime plane detection for projection AR in an unknown environment,\" IEEE ICASSP, 2017",
+            "Chae et al., \"LaserTouch: touch device control using a laser pointer,\" SIGGRAPH Asia Posters, 2014",
+            "Kim et al., \"AR Lamp: interactions on projection-based AR for interactive learning,\" IUI, 2014",
+            "Seo et al., \"Enhancing Marker-Based AR Technology,\" HCII (VMR), 2011 (제1저자)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "강의·발표·수상",
+      "type": "bullets",
+      "items": [
+        {
+          "label": "강의",
+          "text": "연세대 컴퓨터과학과 HCI(2014 가을), 연세대 공과대학 C 프로그래밍(2008 가을)"
+        },
+        {
+          "label": "초청 발표",
+          "text": "모션 인식·제스처 인터페이스·웨어러블 동향 7건(2011 ~ 2014; ETRI, 삼성SDS, K-Mobile, KECFT 등)"
+        },
+        {
+          "label": "수상",
+          "text": "Who's Who in the World 등재(2016, 2018), Albert Nelson Marquis Lifetime Achievement Award(2017), LG CDMA New Frontier 장학생(2007, 2008), 연세대 성적우수상(2005)"
+        }
+      ]
+    }
+  ]
+}

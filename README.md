@@ -10,6 +10,7 @@ This repo contains a resume and CV for Jonghoon Seo.
 | `tools/resume_web/` | Bazel targets: profile Doc -> `site/data/resume_kor.json` -> PDF |
 | `worker/` | Chatbot backend (Cloudflare Python Worker) |
 | `infra/terraform/` | Cloudflare and GitHub resources for deployment |
+| `plugin/jonghoon-profile/` | Claude plugin: profile lookup, bios, proposal staff profiles, resume PDF |
 
 Each directory has its own README with run instructions.
 
