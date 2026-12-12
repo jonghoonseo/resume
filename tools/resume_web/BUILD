@@ -15,7 +15,9 @@ genrule(
         "//:site/data/resume_kor.json",
     ],
     outs = ["resume_jonghoonseo_kor.pdf"],
+    # weasyprint 는 pango(glib) 를 dlopen 한다. macOS Homebrew 경로는 기본 검색 경로가 아니라서 지정한다.
     cmd = " ".join([
+        "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:$${DYLD_FALLBACK_LIBRARY_PATH:-}",
         "uv run --quiet --no-project --with weasyprint python3",
         "$(location render_resume.py)",
         "$(location //:site/data/resume_kor.json)",

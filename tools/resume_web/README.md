@@ -34,6 +34,7 @@ git add site && git commit -m "이력서 갱신" && git push origin master   # 4
 
 - `uv` (PDF 렌더링 시 weasyprint를 임시 환경에 설치해 실행)
 - macOS: `brew install pango` (weasyprint가 쓰는 시스템 라이브러리)
+  - `cannot load library 'libgobject-2.0-0'` 에러가 나면 pango가 설치되지 않은 것이다.
 - `claude` CLI 로그인, Claude Docs 커넥터 사용 가능 (`update_data`)
 
 ## 참고
