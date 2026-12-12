@@ -24,9 +24,21 @@ fi
 # 로컬용 챗봇 접속 정보 (site/config.json 은 저장소에 넣지 않는 파일)
 printf '{"chatApiUrl":"http://localhost:%s","turnstileSiteKey":""}\n' "$worker_port" > site/config.json
 
-python3 -m http.server "$site_port" --directory site >/dev/null 2>&1 &
+site_log="${TMPDIR:-/tmp}/resume-site.log"
+python3 -m http.server "$site_port" --bind 127.0.0.1 --directory site >"$site_log" 2>&1 &
 site_pid=$!
 trap 'kill "$site_pid" 2>/dev/null || true' EXIT
+
+# 사이트 서버가 실제로 떴는지 확인한다 (포트 충돌 등으로 바로 죽는 경우를 드러낸다).
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  curl -fsS -o /dev/null "http://127.0.0.1:${site_port}/" 2>/dev/null && break
+  if ! kill -0 "$site_pid" 2>/dev/null; then
+    echo "사이트 서버가 시작되지 않았습니다 (${site_log}):" >&2
+    cat "$site_log" >&2
+    exit 1
+  fi
+  sleep 0.5
+done
 
 cd worker
 uv run pywrangler d1 migrations apply resume-chat --local
