@@ -68,6 +68,14 @@ fi
 ln -sf "$(basename "$bazel_bin")" "$TOOLS_DIR/bazel"
 log "Bazel ready: $("$TOOLS_DIR/bazel" --version)"
 
+# PDF renderer (weasyprint) loads pango at runtime. Install it once on macOS.
+if [[ "$os" == "Darwin" ]] && command -v brew >/dev/null; then
+  if ! brew list pango >/dev/null 2>&1; then
+    log "Installing pango (needed by the PDF renderer)"
+    brew install pango
+  fi
+fi
+
 if [[ "${1:-}" != "--no-build" ]]; then
   log "Building the resume PDF (needs uv; see tools/resume_web/README.md)"
   "$TOOLS_DIR/bazel" build //tools/resume_web:resume_pdf
