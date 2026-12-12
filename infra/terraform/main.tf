@@ -40,6 +40,10 @@ resource "github_repository_pages" "resume" {
   repository = var.github_repository
   build_type = "workflow"
   cname      = var.site_domain
+
+  # 인증서는 GitHub 이 cname 기준으로 자동 발급·갱신한다.
+  # 새 도메인은 DNS 등록 후 인증서가 발급(https_certificate.state = approved)된 뒤에 켤 수 있다.
+  https_enforced = true
 }
 
 resource "github_actions_variable" "chat_api_url" {
